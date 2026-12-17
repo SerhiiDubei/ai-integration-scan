@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCAN: куди в процесі ставити AI</title>
+<meta name="description" content="4 зони для задач: заміщення, посилення, допомога, тільки людина. Програми, пакети та інтерактивні експлейнери.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Onest:wght@400;500;700&family=Unbounded:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505; --bg2:#161616;
+  --onbg:#f4f2ea; --onbg-dim:#b3b0a6; --onbg-faint:#86837a;
+  --surface:#f1efff; --surface2:#e6ff8f;
+  --ink:#121212; --muted:#4a4752; --faint:#6c6876;
+  --line:rgba(18,18,18,.12);
+  --accent:#ff7a00; --accent-ink:#121212; --accent2:#c9a2ff;
+  --ok:#1fae5b; --bad:#ff3d2e; --warn:#e09a00;
+  --fh:"Onest","Manrope",system-ui,sans-serif; --fhw:500; --fb:"Onest",system-ui,sans-serif;
+  --fm:"JetBrains Mono",monospace; --fx:"Unbounded","Onest",sans-serif;
+  --r:28px; --r2:16px; --shadow:0 18px 40px -22px rgba(255,122,0,.55);
+  --t-title:28px; --t-section:20px; --t-item:16px; --t-body:14px; --t-meta:12.5px; --t-label:11px;
+  color-scheme:dark;
+}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:radial-gradient(34% 15% at 110% 21%,#ff7a00 0 60%,transparent 61%),radial-gradient(30% 14% at -8% 96%,#c9a2ff 0 60%,transparent 61%),radial-gradient(22% 10% at 100% 60%,#e6ff8f 0 60%,transparent 61%),#050505;background-attachment:fixed;color:var(--onbg);font:var(--t-item)/1.45 var(--fb)}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--fhw);text-transform:lowercase;letter-spacing:-.035em}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-wrap:break-word}
+main{max-width:440px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+h1{font-size:var(--t-title);line-height:1.1;margin:0 0 8px}
+h2{font-size:var(--t-section);line-height:1.2;margin:0 0 8px}
+h3{font-size:var(--t-item);margin:14px 0 4px;letter-spacing:-.01em}
+p,ul,ol{margin:0}
+ul,ol{padding-left:18px}
+a{color:inherit}
+.meta{color:var(--onbg-dim);font-size:var(--t-meta)}
+.card{background:var(--surface);color:var(--ink);border-radius:var(--r);padding:20px;min-width:0}
+.card.main{background:var(--surface2);box-shadow:var(--shadow)}
+.sub{color:var(--muted);font-size:var(--t-body)}
+.label{display:block;font:var(--t-label)/1.4 var(--fm);color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.big{display:block;font-family:var(--fx);font-size:44px;line-height:1;margin-bottom:6px}
+nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 0;background:var(--bg)}
+nav a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:var(--r2);background:var(--bg2);text-decoration:none;font-size:var(--t-body);font-weight:500}
+section.block{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;scroll-margin-top:68px}
+.block>h2{margin:20px 0 0;font-size:var(--t-title)}
+details{border-top:1px solid var(--line)}
+summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-weight:500;font-size:var(--t-body);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:var(--t-section)}
+details[open]>summary::after{content:"−"}
+details>div{padding:0 0 14px;font-size:var(--t-body)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:var(--t-body)}
+.row>span:first-child{flex:none;width:86px;color:var(--faint)}
+.row>span.st:first-child{width:100px;align-self:flex-start;color:var(--ink);text-align:center}
+.row>span:last-child{min-width:0;flex:1}
+.st{display:inline-block;border-radius:var(--r2);padding:2px 10px;font-size:var(--t-meta);font-weight:500;color:var(--ink)}
+.st.ok{background:var(--ok)}.st.warn{background:var(--warn)}.st.bad{background:var(--bad)}.st.man{background:var(--accent2)}
+.price{display:block;font-family:var(--fx);font-size:var(--t-section);margin:10px 0 4px}
+.tag{display:inline-block;background:var(--ink);color:var(--onbg);border-radius:var(--r2);padding:2px 10px;font-size:var(--t-meta)}
+.rec{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:var(--r2);padding:2px 10px;font-size:var(--t-meta);font-weight:700;margin-bottom:8px}
+button,.btn{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;border:0;border-radius:var(--r2);background:var(--accent);color:var(--accent-ink);font:700 var(--t-body)/1.25 var(--fb);text-decoration:none;cursor:pointer;padding:8px 12px;text-align:center}
+.opt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);font-weight:500}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--onbg);box-shadow:none}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.panel{background:var(--bg2);color:var(--onbg);border-radius:var(--r2);padding:14px;font-size:var(--t-body)}
+.panel p+p{margin-top:8px}
+input[type=text]{width:100%;min-width:0;min-height:48px;border-radius:var(--r2);border:2px solid var(--line);background:#fff;color:var(--ink);font:var(--t-item) var(--fb);padding:0 12px}
+.add{display:grid;gap:8px;margin:10px 0}
+.pool{display:flex;flex-wrap:wrap;gap:6px}
+.chip{width:auto;max-width:100%;min-height:44px;background:#fff;color:var(--ink);font-weight:500;box-shadow:inset 0 0 0 1px var(--line);overflow-wrap:anywhere}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--onbg)}
+.matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.axis{font:var(--t-label)/1.3 var(--fm);color:var(--faint);text-transform:uppercase;align-self:end}
+.hum{grid-column:1/-1;font-size:var(--t-meta);font-weight:700;margin-top:8px}
+.cell{border-radius:var(--r2);padding:8px;background:#fff;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.cell .put{min-height:44px;background:transparent;box-shadow:inset 0 0 0 2px var(--line);font-size:var(--t-meta)}
+.matrix.armed .put{background:var(--accent);box-shadow:none}
+.cell .chip{font-size:var(--t-meta);width:100%;background:var(--surface)}
+.zone-cards{display:grid;gap:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+footer{font-size:var(--t-meta);color:var(--onbg-dim);background:var(--bg2);border-radius:var(--r);padding:20px}
+footer a{display:inline-block;padding:4px 0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<main>
+  <header>
+    <p class="meta">дослідна сторінка · за мотивами відео @tinroii про SCAN</p>
+    <h1>куди в процесі ставити AI</h1>
+    <p class="meta">Спершу процес і задачі, потім зона і роль AI, і лише тоді інструмент.</p>
+  </header>
+
+  <section class="card main">
+    <span class="big">4 зони</span>
+    <div class="row"><span class="st bad">заміщення</span><span>Людина не вміє, AI може. Найризикованіша.</span></div>
+    <div class="row"><span class="st warn">посилення</span><span>Людина вміє добре, AI робить чернетку.</span></div>
+    <div class="row"><span class="st ok">допомога</span><span>AI закриває прогалину.</span></div>
+    <div class="row"><span class="st man">людина</span><span>Менторство, кадрові рішення, етика.</span></div>
+  </section>
+
+  <nav aria-label="Розділи">
+    <a href="#programs">програми</a><a href="#packs">пакети</a><a href="#explain">експлейнери</a>
+  </nav>
+
+  <!-- 1. ПРОГРАМИ -->
+  <section class="block" id="programs">
+    <h2>1. програми</h2>
+    <p class="meta">Чотири формати, їх можна брати окремо. Це наші пропозиції, а не зміст відео.</p>
+
+    <article class="card">
+      <span class="label">1 день</span>
+      <h2>експрес-діагностика процесів</h2>
+      <p class="sub">Для власника чи керівника, який не знає, з чого почати.</p>
+      <details><summary>кроки</summary><div><ol>
+        <li>Інтерв’ю з керівником: цілі та болі.</li><li>Вибір 2–3 процесів.</li>
+        <li>Розбір процесів із виконавцями.</li><li>Перший розклад задач по зонах.</li></ol></div></details>
+      <details><summary>що отримує клієнт</summary><div><ul>
+        <li>Карта 2–3 процесів.</li><li>Список задач із попередніми зонами.</li><li>Одна рекомендована задача для пілота.</li></ul></div></details>
+      <details><summary>як міряємо</summary><div><ul>
+        <li>Кожна задача має зону й власника.</li><li>Для обраної задачі записано вихідні час і помилки.</li><li>Клієнт прийняв рішення: пілот, доопрацювати процес або не робити.</li></ul></div></details>
+    </article>
+
+    <article class="card">
+      <span class="label">2–3 дні · воркшоп</span>
+      <h2>розклад задач по зонах</h2>
+      <p class="sub">Для керівника й команди одного відділу, 4–10 людей.</p>
+      <details><summary>кроки</summary><div><ol>
+        <li>День 1: процес від входу до результату.</li><li>День 1–2: задачі, по кожній: хто робить і наскільки добре.</li>
+        <li>День 2: зона та роль AI для кожної задачі.</li><li>День 3: ризики, перевірки, черга пілотів.</li></ol></div></details>
+      <details><summary>що отримує клієнт</summary><div><ul>
+        <li>Матриця задач по зонах.</li><li>Роль AI і людини в кожній задачі.</li><li>Список «тільки людина».</li><li>Черга пілотів.</li></ul></div></details>
+      <details><summary>як міряємо</summary><div><ul>
+        <li>Частка задач із погодженою зоною (ціль: 90%+).</li><li>Для зони «заміщення» визначено, хто перевіряє результат.</li><li>Обрано 1–3 пілоти з метриками.</li></ul></div></details>
+    </article>
+
+    <article class="card">
+      <span class="label">4–6 тижнів</span>
+      <h2>пілот із метриками</h2>
+      <p class="sub">Для команди, яка вже має розкладені задачі й обрала одну-дві.</p>
+      <details><summary>кроки</summary><div><ol>
+        <li>Тиждень 1: замір «як є», критерії успіху та зупинки.</li><li>Тиждень 2: вибір інструмента під роль AI, налаштування.</li>
+        <li>Тижні 3–5: робота на реальних задачах із перевіркою людиною.</li><li>Останній тиждень: порівняння й рішення.</li></ol></div></details>
+      <details><summary>що отримує клієнт</summary><div><ul>
+        <li>Робочий сценарій та інструкція.</li><li>Цифри «до» і «після».</li><li>Рішення: масштабувати, змінити або закрити.</li></ul></div></details>
+      <details><summary>як міряємо</summary><div><ul>
+        <li>Хвилини на задачу.</li><li>Частка результатів, прийнятих без суттєвих правок.</li><li>Помилки, що дійшли до клієнта.</li><li>Скільки людей користуються щотижня.</li></ul></div></details>
+    </article>
+
+    <article class="card">
+      <span class="label">2–4 заняття по 2 год</span>
+      <h2>навчання команди</h2>
+      <p class="sub">Для співробітників, які працюватимуть у зонах «посилення» та «допомога».</p>
+      <details><summary>кроки</summary><div><ol>
+        <li>Замір навичок на власних задачах.</li><li>4 зони й правила даних: що не можна вставляти в AI.</li>
+        <li>Практика: чернетка, перевірка, виправлення.</li><li>Повторний замір через 2 тижні.</li></ol></div></details>
+      <details><summary>що отримує клієнт</summary><div><ul>
+        <li>Набір шаблонів під задачі команди.</li><li>Чекліст перевірки результату.</li><li>Пам’ятка про «тільки людину».</li></ul></div></details>
+      <details><summary>як міряємо</summary><div><ul>
+        <li>Та сама задача до і після: час та якість.</li><li>Хто користується через 2 тижні.</li><li>Учасник знаходить навмисно додану помилку AI.</li></ul></div></details>
+    </article>
+  </section>
+
+  <!-- 2. ПАКЕТИ -->
+  <section class="block" id="packs">
+    <h2>2. пакети</h2>
+    <p class="meta">Ціни тут є припущеннями, а не прайсом: орієнтир, уточнити після обсягу. Без вартості підписок та API.</p>
+
+    <article class="card">
+      <h2>старт</h2>
+      <span class="price">$700–1 800</span><span class="tag">орієнтир, уточнити</span>
+      <div class="row"><span>склад</span><span>Експрес-діагностика + коротка сесія розкладу одного процесу.</span></div>
+      <div class="row"><span>строк</span><span>1–2 тижні</span></div>
+      <div class="row"><span>формат</span><span>Онлайн або 1 день у клієнта.</span></div>
+      <div class="row"><span>успіх</span><span>Є матриця задач і один пілот із вихідними цифрами.</span></div>
+      <div class="row"><span>від клієнта</span><span>Власник рішення (2–3 год) і 1–2 виконавці процесу.</span></div>
+    </article>
+
+    <article class="card main">
+      <span class="rec">рекомендуємо почати з нього</span>
+      <h2>команда</h2>
+      <span class="price">$3 000–7 000</span><span class="tag">орієнтир, уточнити</span>
+      <div class="row"><span>склад</span><span>Діагностика, воркшоп 2–3 дні, навчання команди.</span></div>
+      <div class="row"><span>строк</span><span>3–4 тижні</span></div>
+      <div class="row"><span>формат</span><span>Воркшоп наживо, заняття онлайн.</span></div>
+      <div class="row"><span>успіх</span><span>90%+ задач мають зону; команда вживає шаблони через 2 тижні; обрано 1–3 пілоти.</span></div>
+      <div class="row"><span>від клієнта</span><span>Керівник відділу, 4–10 учасників, відповідальний за дані.</span></div>
+    </article>
+
+    <article class="card">
+      <h2>під ключ</h2>
+      <span class="price">$9 000–20 000</span><span class="tag">орієнтир, уточнити</span>
+      <div class="row"><span>склад</span><span>Усе з «Команди» + пілот 4–6 тижнів, інструкція та передача.</span></div>
+      <div class="row"><span>строк</span><span>8–10 тижнів</span></div>
+      <div class="row"><span>формат</span><span>Щотижневі зустрічі, супровід на реальних задачах.</span></div>
+      <div class="row"><span>успіх</span><span>Досягнута ціль пілота, погоджена до старту (напр. −30% часу без росту помилок).</span></div>
+      <div class="row"><span>від клієнта</span><span>Спонсор із керівництва, власник процесу, виконавці, IT та відповідальний за дані.</span></div>
+    </article>
+
+    <article class="card">
+      <h2>порівняння з ринком</h2>
+      <p class="sub">Опубліковані ціни окремих постачальників, переглянуті 17.12.2026. Це не середнє по ринку, обсяги різні.</p>
+      <div class="row"><span>діагностика</span><span>£5 000–12 000, 4–6 тиж. <a href="https://whitehat-seo.co.uk/blog/ai-consulting-for-small-business" target="_blank" rel="noopener">Whitehat, Британія</a><br>$2 500, 2 тиж. <a href="https://justinmckelvey.com/blog/how-much-does-ai-consulting-cost" target="_blank" rel="noopener">J. McKelvey</a></span></div>
+      <div class="row"><span>воркшоп</span><span>£2 000–3 000 <a href="https://whitehat-seo.co.uk/blog/ai-consulting-for-small-business" target="_blank" rel="noopener">Whitehat</a></span></div>
+      <div class="row"><span>впровад&shy;ження</span><span>$4 500–7 500, ≈2 тиж. <a href="https://justinmckelvey.com/blog/how-much-does-ai-consulting-cost" target="_blank" rel="noopener">J. McKelvey</a><br>£25 000–60 000, 12–16 тиж. <a href="https://whitehat-seo.co.uk/blog/ai-consulting-for-small-business" target="_blank" rel="noopener">Whitehat</a></span></div>
+      <div class="row"><span>навчання</span><span>£3 000–8 000 <a href="https://whitehat-seo.co.uk/blog/ai-consulting-for-small-business" target="_blank" rel="noopener">Whitehat</a><br>11 600 грн, відкритий курс на 5 занять <a href="https://dou.ua/calendar/58658/" target="_blank" rel="noopener">E5 на DOU</a> (архівна подія)</span></div>
+      <p class="sub">Наші діапазони здебільшого нижчі за британські: це припущення про український ринок. Українських прайсів на такі самі пакети в короткому пошуку не знайшли.</p>
+    </article>
+  </section>
+
+  <!-- 3. ЕКСПЛЕЙНЕРИ -->
+  <section class="block" id="explain">
+    <h2>3. експлейнери</h2>
+
+    <article class="card" id="e1">
+      <span class="label">експлейнер 1</span>
+      <h2>що таке scan і 4 зони</h2>
+      <p class="sub">SCAN тут: спосіб розкласти задачі на 4 зони. Розшифровки букв S-C-A-N у відео нема, тож ми її не вигадуємо.</p>
+      <div class="seg" id="zseg"></div>
+      <div class="panel" id="zpanel" aria-live="polite"></div>
+    </article>
+
+    <article class="card main" id="e2">
+      <span class="label">експлейнер 2</span>
+      <h2>розкладіть свій процес</h2>
+      <p class="sub">Запишіть задачі одного процесу. Торкніться задачі, потім «сюди» в потрібній клітинці.</p>
+      <form class="add" id="form">
+        <input type="text" id="task" maxlength="60" placeholder="напр. відповісти на заявку" aria-label="Нова задача">
+        <button type="submit">додати задачу</button>
+      </form>
+      <span class="label">ще не розкладені</span>
+      <div class="pool" id="pool"></div>
+      <p class="sub" id="hint" aria-live="polite" style="margin-top:8px"></p>
+      <div class="matrix" id="matrix"></div>
+      <p class="sub" id="sum" aria-live="polite" style="margin:10px 0"></p>
+      <div class="seg"><button type="button" id="demo" class="opt">приклад</button><button type="button" id="clear" class="opt">очистити</button></div>
+      <p class="sub">Сітка «вміє людина × вміє AI» є нашим спрощенням чотирьох зон. «AI не може» означає також «йому не можна»: кадри, етика, менторство. Задачі лишаються тільки у вашому браузері.</p>
+    </article>
+
+    <article class="card" id="e3">
+      <span class="label">експлейнер 3</span>
+      <h2>чому спершу процес</h2>
+      <p class="sub">Наш приклад: заявка від клієнта. Порівняйте два старти.</p>
+      <div class="seg"><button type="button" class="opt" data-way="tool" aria-pressed="false">спершу інструмент</button><button type="button" class="opt" data-way="proc" aria-pressed="true">спершу процес</button></div>
+      <div class="panel" id="way" aria-live="polite"></div>
+    </article>
+
+    <article class="card" id="e4">
+      <span class="label">експлейнер 4</span>
+      <h2>ризики «заміщення»</h2>
+      <p class="sub">Людина не вміє цього сама, тож може не помітити, що AI помилився. Перевірте свою задачу: позначте те, що є.</p>
+      <div class="add" id="checks"></div>
+      <div class="panel" aria-live="polite"><p id="risk"></p></div>
+      <details><summary>чим це небезпечно</summary><div><ul>
+        <li>Впевнена, але хибна відповідь проходить далі.</li><li>Відповідати за результат нема кому.</li>
+        <li>Команда так і не набуває навички.</li><li>Дані можуть піти туди, куди не можна.</li></ul>
+        <p class="sub" style="margin-top:8px">Перелік і чекліст наші; з відео взято лише те, що ця зона найризикованіша.</p></div></details>
+    </article>
+  </section>
+
+  <footer>
+    Основа: відео @tinroii про SCAN у стислому переказі (4 зони та порядок дій). Програми, пакети, приклади, метрики й ціни є нашими пропозиціями.
+  </footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
+
+/* 1: зони */
+const Z=[
+ ['заміщення','Людина не вміє, AI може.','Відео: найризикованіша зона.','Наш приклад: переклад листа мовою, якої в команді ніхто не знає.','AI виконує, перевіряє запрошений фахівець.'],
+ ['посилення','Людина вміє добре, AI робить чернетку.','Фінальне слово за людиною.','Наш приклад: сильний продавець отримує чернетку пропозиції.','AI пише чернетку, людина править і відповідає.'],
+ ['допомога','AI закриває прогалину.','Людина робить задачу, але в чомусь їй бракує сили.','Наш приклад: інженер знає суть, AI допомагає викласти її просто.','AI підказує там, де є прогалина.'],
+ ['тільки людина','Менторство, кадрові рішення, етика.','Ці задачі AI не віддаємо.','Приклад: розмова про звільнення.','Роль AI: жодної у самому рішенні.']];
+Z.forEach((z,i)=>{const b=el('button','opt',z[0]);b.type='button';b.onclick=()=>zone(i);$('#zseg').append(b)});
+function zone(i){[...$('#zseg').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  $('#zpanel').replaceChildren(...Z[i].slice(1).map(t=>el('p','',t)))}
+zone(0);
+
+/* 2: матриця */
+const HUM=['людина не вміє','людина вміє частково','людина вміє добре'];
+const CELLS=[ /* [людина][AI: вміє, не може] */
+ [['заміщення','bad'],['навчити чи найняти','man']],
+ [['допомога','ok'],['людина + навчання','man']],
+ [['посилення','warn'],['тільки людина','man']]];
+const DEMO=[{t:'чернетка відповіді',c:'2-0'},{t:'рішення про найм',c:'2-1'},{t:'переклад листа',c:'0-0'},{t:'звести звіт',c:null}];
+let tasks=[],sel=null;
+try{const s=JSON.parse(localStorage.getItem('scan-tasks'));if(Array.isArray(s))tasks=s.filter(x=>x&&typeof x.t==='string')}catch{}
+function chip(x){const b=el('button','chip',x.t);b.type='button';b.setAttribute('aria-pressed',sel===x);
+  b.onclick=()=>{sel=sel===x?null:x;draw()};return b}
+function draw(){
+  try{localStorage.setItem('scan-tasks',JSON.stringify(tasks))}catch{}
+  const free=tasks.filter(x=>!x.c);
+  $('#pool').replaceChildren(...(free.length?free.map(chip):[el('span','sub','порожньо')]));
+  const m=$('#matrix');m.classList.toggle('armed',!!sel);
+  m.replaceChildren(el('span','axis','AI вміє'),el('span','axis','AI не може / не можна'));
+  HUM.forEach((h,r)=>{m.append(el('div','hum',h));CELLS[r].forEach(([name,st],a)=>{
+    const key=r+'-'+a,c=el('div','cell');c.dataset.cell=key;c.append(el('span','st '+st,name));
+    tasks.filter(x=>x.c===key).forEach(x=>c.append(chip(x)));
+    const p=el('button','put','сюди');p.type='button';p.setAttribute('aria-label','Покласти в: '+name);
+    p.onclick=()=>{if(!sel){$('#hint').textContent='Спершу торкніться задачі.';return}sel.c=key;sel=null;draw()};
+    c.append(p);m.append(c)})});
+  $('#hint').textContent=sel?'Обрано «'+sel.t+'». Тепер «сюди» в клітинці.':'';
+  const done=tasks.filter(x=>x.c),risk=done.filter(x=>x.c==='0-0').length;
+  $('#sum').textContent='Розкладено '+done.length+' з '+tasks.length+(risk?'. У «заміщенні»: '+risk+', призначте, хто перевіряє.':'.');
+}
+$('#form').onsubmit=e=>{e.preventDefault();const t=$('#task').value.trim();if(!t)return;const x={t,c:null};tasks.push(x);sel=x;$('#task').value='';draw()};
+$('#demo').onclick=()=>{tasks=DEMO.map(x=>({...x}));sel=null;draw()};
+$('#clear').onclick=()=>{tasks=[];sel=null;draw()};
+draw();
+
+/* 3: порядок */
+const WAY={
+ tool:['Купили чат-бота «на всі заявки».','З’ясувалось: ціни лежать у голові менеджера, бот їх не знає.','Хто перевіряє відповіді, не вирішили.','Чим міряти користь, невідомо: замірів «до» нема.'],
+ proc:['Процес: заявка → уточнення → пропозиція → відповідь.','Задачі: зібрати дані, порахувати, написати, домовитися про виняток.','Зона для кожної: написати = посилення; виняток = тільки людина.','Роль AI: чернетка відповіді, рішення за менеджером.','Лише тепер інструмент і пілот із заміром «до».']};
+function way(w){document.querySelectorAll('[data-way]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.way===w));
+  const o=el('ol');o.append(...WAY[w].map(t=>el('li','',t)));$('#way').replaceChildren(o)}
+document.querySelectorAll('[data-way]').forEach(b=>b.onclick=()=>way(b.dataset.way));
+way('proc');
+
+/* 4: ризик */
+const CHECKS=['Є людина, здатна перевірити результат','Помилку можна швидко відкотити','Помилка не зачепить гроші, здоров’я чи права людей','У задачі нема персональних чи секретних даних'];
+CHECKS.forEach(t=>{const b=el('button','opt',t);b.type='button';b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');risk()};$('#checks').append(b)});
+function risk(){const on=[...$('#checks').children].map(b=>b.getAttribute('aria-pressed')==='true'),n=on.filter(Boolean).length;
+  const [cls,label,text]=!on[0]?['bad','не запускати','Спершу знайдіть, хто перевірить результат.']:n<4?['warn','обережно','Лише пілот на копії, кожен результат перевіряє людина.']:['ok','можна пілот','Почніть з малого обсягу й вибіркової перевірки.'];
+  $('#risk').replaceChildren(el('span','st '+cls,label),el('span','',' '+n+' з 4. '+text))}
+risk();
+</script>
+</html>
